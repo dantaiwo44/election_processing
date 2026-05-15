@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Election Data Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav>
+        <button onclick="showPage('pu-view')">Polling Unit Results</button>
+        <button onclick="showPage('lga-view')">LGA Totals</button>
+        <button onclick="showPage('entry-view')">Register New Results</button>
+    </nav>
+
+    <hr>
+
+    <!-- Page 1: Individual Polling Unit -->
+    <section id="pu-view" class="page">
+        <h2>Polling Unit Result Search</h2>
+        <!-- <input type="number" id="puInput" placeholder="Enter Polling Unit Unique ID"> -->
+        <!-- <button onclick="loadPUChart()">View Results</button> -->
+        <select id="puInput" onchange="loadPUChart()">
+            <option value="">-- Select Polling Unit --</option>
+        </select>
+        <canvas id="puChart"></canvas>
+
+    </section>
+
+    <!-- Page 2: LGA Aggregation -->
+    <section id="lga-view" class="page" style="display:none;">
+        <h2>LGA Total Aggregated Results</h2>
+        <select id="lgaSelect" onchange="loadLGAChart()">
+            <option value="">-- Select LGA --</option>
+            <!-- Options populated by JS -->
+        </select>
+        <canvas id="lgaChart"></canvas>
+    </section>
+
+    <!-- Page 3: Data Entry Form -->
+    <section id="entry-view" class="page" style="display:none;">
+        <h2>New Polling Unit Registration</h2>
+        <form id="puForm">
+            <div class="form-grid">
+                <input type="text" name="pu_name" placeholder="Polling Unit Name" required>
+                <input type="text" name="pu_number" placeholder="PU Number" required>
+                <select name="lga" id="lgaSelectEntry" required onchange="loadWards()">
+                    <option value="">-- Select LGA --</option>
+                </select>
+                <select name="ward_name" id="wardSelect" required>
+                    <option value="">-- Select Ward --</option>
+                </select>
+            </div>
+            
+            <h3>Party Scores</h3>
+            <div id="partyInputs">
+                <!-- Dynamically generated from /parties endpoint -->
+            </div>
+            
+            <button type="submit">Submit Official Result</button>
+        </form>
+    </section>
+
+    <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>
